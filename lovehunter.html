@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Practice Codes Vault</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    h1 { text-align: center; }
+    .code-list { max-width: 800px; margin: auto; }
+    .item { background: #fff; border: 1px solid #ddd; padding: 10px; margin-bottom: 12px; border-radius: 5px; }
+    .label { font-weight: bold; display: inline-block; margin-bottom: 6px; }
+    button { padding: 5px 10px; cursor: pointer; }
+    textarea { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Go Practice Codes Vault</h1>
+  <div class="code-list">
+
+    <!-- 1 -->
+    <div class="item">
+      <span class="label">1. Temp Converter (GoPrac1A)</span>
+      <button onclick="copyCode('code1')">Copy</button>
+      <textarea id="code1">package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
+func main() {
+	reader := bufio.NewReader(os.Stdin)
+
+	fmt.Println("Temperature Converter")
+	
+	fmt.Print("Enter temperature value: ")
+	tempStr,_ := reader.ReadString('\n')
+	tempStr = strings.TrimSpace(tempStr)
+	temp, err := strconv.ParseFloat(tempStr, 64)
+	if err != nil {
+		fmt.Println("Invalid temperature value. Please enter a number.")
+		return
+	}
+	
+	fmt.Print("Enter Conversion direction(C to F or F to C): ")
+	fmt.Print("Type 'CF' for Cels to Fahr, or 'FC' for Fahr to Cels: ")
+	direcStr,_ := reader.ReadString('\n')
+	direc := strings.TrimSpace(strings.ToUpper(direcStr))
+
+	var convTemp float64
+	var oriUnit, convUnit string
+
+	switch direc {
+		case "CF":
+			convTemp = (temp * 9/5) + 32
+			oriUnit = "Celsius"
+			convUnit = "Fahrenheit"
+		case "FC":
+			convTemp = (temp - 32) * 5/9
+			oriUnit = "Fahrenheit"
+			convUnit = "Celsius"
+		default:
+			fmt.Println("Invalid conversion direction... Please enter 'CF' or 'FC'...")
+			return
+	}
+	fmt.Printf("%.2f %s is equal to %.2f %s.\n", temp, oriUnit, convTemp, convUnit )
+}</textarea>
+    </div>
+
+    <!-- 2 -->
+    <div class="item">
+      <span class="label">2. Text File Creator (GoPrac1B)</span>
+      <button onclick="copyCode('code2')">Copy</button>
+      <textarea id="code2">package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+func main() {
+	reader := bufio.NewReader(os.Stdin)
+
+	fmt.Println("Text File Creator")
+	fmt.Print("Enter the name of the file to create (e.g., my_doc.txt): ")
+	filename,_ := reader.ReadString('\n')
+	filename = strings.TrimSpace(filename)
+
+	if filename == ""{
+		fmt.Println("File name cannot be empty... Exiting...")
+		return
+	}
+
+	fmt.Print("Enter the text you want to write to the file: ")
+	content,_ := reader.ReadString('\n')
+	content = strings.TrimSpace(content)
+
+	file, err := os.Create(filename)
+	if err != nil {
+		fmt.Printf("Error creating file '%s': %v\n", filename, err)
+		return
+	}
+	defer file.Close()
+
+	_, err = file.WriteString(content)
+	if err != nil {
+		fmt.Printf("Error creating file '%s': %v\n", filename, err)
+		return
+	}
+
+	fmt.Printf("Successfully wrote your text to '%s'\n", filename)
+}</textarea>
+    </div>
+
+    <!-- 3 -->
+    <div class="item">
+      <span class="label">3. Reverse String (GoPrac2A)</span>
+      <button onclick="copyCode('code3')">Copy</button>
+      <textarea id="code3">package main
+import "fmt"
+func reverseString(s string) string {
+    runes := []rune(s)
+    
+    for i, j := 0, len(runes)-1; i< j; i, j = i+1, j-1 {
+        runes[i], runes[j] = runes[j], runes[i]
+    }
+    return string(runes)
+}
+
+func main() {
+    originalStr1 := "Hello, World!"
+    reversedStr1 := reverseString(originalStr1)
+    fmt.Println("--- Example 1 ---")
+    fmt.Printf("Original: %s\n", originalStr1)
+    fmt.Printf("Reversed: %s\n\n", reversedStr1)
+}</textarea>
+    </div>
+
+    <!-- 4 -->
+    <div class="item">
+      <span class="label">4. Palindrome Check (GoPrac2B)</span>
+      <button onclick="copyCode('code4')">Copy</button>
+      <textarea id="code4">package main
+import "fmt"
+func isPalindrome(s string) bool {
+    runes := []rune(s)
+    length := len(runes)
+    for i := 0; i< length/2; i++ {
+        if runes[i] != runes[length-1-i] {
+            return false
+        }
+    }
+    return true
+}
+
+func main() {
+    str1 := "racecar"
+    fmt.Printf("Is '%s' a palindrome? %t\n", str1, isPalindrome(str1))
+
+    str2 := "hello"
+    fmt.Printf("Is '%s' a palindrome? %t\n", str2, isPalindrome(str2))
+
+    str3 := "לבל" 
+    fmt.Printf("Is '%s' a palindrome? %t\n", str3, isPalindrome(str3))
+
+    str4 := "Madam"
+    fmt.Printf("Is '%s' a palindrome? %t\n", str4, isPalindrome(str4))
+
+    str5 := ""
+    fmt.Printf("Is an empty string a palindrome? %t\n", isPalindrome(str5))
+    
+    str6 := "a"
+    fmt.Printf("Is '%s' a palindrome? %t\n", str6, isPalindrome(str6))
+}</textarea>
+    </div>
+
+    <!-- 5 -->
+    <div class="item">
+      <span class="label">5. Calculator Args (GoPrac3A)</span>
+      <button onclick="copyCode('code5')">Copy</button>
+      <textarea id="code5">package main
+import (
+    "fmt"
+    "os"
+    "strconv"
+)
+
+func main() {
+    if len(os.Args) != 4 {
+        fmt.Println("Usage: go run main.go<number><operator><number>")
+        fmt.Println("Example: go run main.go 10.5 * 2")
+        os.Exit(1)
+    }
+
+    arg1 := os.Args[1]
+    operator := os.Args[2]
+    arg2 := os.Args[3]
+
+    num1, err1 := strconv.ParseFloat(arg1, 64)
+    if err1 != nil {
+        fmt.Printf("Error: Invalid first number '%s'. Please provide a valid number.\n", arg1)
+        os.Exit(1)
+    }
+
+    num2, err2 := strconv.ParseFloat(arg2, 64)
+    if err2 != nil {
+        fmt.Printf("Error: Invalid second number '%s'. Please provide a valid number.\n", arg2)
+        os.Exit(1)
+    }
+
+    var result float64
+    switch operator {
+    case "+":
+        result = num1 + num2
+    case "-":
+        result = num1 - num2
+    case "*":
+        result = num1 * num2
+    case "/":
+        if num2 == 0 {
+            fmt.Println("Error: Division by zero is not allowed.")
+            os.Exit(1)
+        }
+        result = num1 / num2
+    default:
+        fmt.Printf("Error: Invalid operator '%s'. Please use one of +, -, *, /\n", operator)
+        os.Exit(1)
+    }
+    fmt.Printf("%g %s %g = %g\n", num1, operator, num2, result)
+}</textarea>
+    </div>
+
+    <!-- 6 -->
+    <div class="item">
+      <span class="label">6. Calculator Extended (GoPrac3B)</span>
+      <button onclick="copyCode('code6')">Copy</button>
+      <textarea id="code6">package main
+
+import (
+    "bufio"
+    "fmt"
+    "math"
+    "os"
+    "strconv"
+    "strings"
+)
+
+func main() {
+    fmt.Println("Welcome to the Extended Calculator!")
+    fmt.Println("Available operations: +, -, *, /, **, %")
+    fmt.Println("Enter 'exit' to quit.")
+
+    scanner := bufio.NewScanner(os.Stdin)
+
+    for {
+        fmt.Print("Enter expression (e.g., 2 + 3): ")
+        if !scanner.Scan() {
+            break // EOF or error
+        }
+        expression := strings.TrimSpace(scanner.Text())
+
+        if strings.ToLower(expression) == "exit" {
+            fmt.Println("Exiting calculator. Goodbye!")
+            break
+        }
+
+        parts := strings.Fields(expression)
+        if len(parts) != 3 {
+            fmt.Println("Error: Invalid expression format. Please use 'number operator number'.")
+            continue
+        }
+
+        num1Str, operator, num2Str := parts[0], parts[1], parts[2]
+
+        num1, err1 := strconv.ParseFloat(num1Str, 64)
+        if err1 != nil {
+            fmt.Printf("Error: Invalid first number '%s'. Please enter a valid number.\n", num1Str)
+            continue
+        }
+
+        num2, err2 := strconv.ParseFloat(num2Str, 64)
+        if err2 != nil {
+            fmt.Printf("Error: Invalid second number '%s'. Please enter a valid number.\n", num2Str)
+            continue
+        }
+
+        var result float64
+        var err error
+
+        switch operator {
+        case "+":
+            result = num1 + num2
+        case "-":
+            result = num1 - num2
+        case "*":
+            result = num1 * num2
+        case "/":
+            if num2 == 0 {
+                err = fmt.Errorf("Error: Division by zero is not allowed.")
+            } else {
+                result = num1 / num2
+            }
+        case "**":
+            result = math.Pow(num1, num2)
+        case "%":
+            if num2 == 0 {
+                err = fmt.Errorf("Error: Modulus by zero is not allowed.")
+            } else {
+                result = math.Mod(num1, num2)
+            }
+        default:
+            fmt.Printf("Error: Unknown operator '%s'. Please use one of +, -, *, /, **, %%.\n", operator)
+            continue
+        }
+
+        if err != nil {
+            fmt.Println(err)
+            continue
+        }
+
+        // Format result: remove trailing .0 if whole number
+        format := "%g"
+        if result == float64(int64(result)) {
+            format = "%.0f"
+        }
+
+        fmt.Printf("Result: %g %s %g = "+format+"\n", num1, operator, num2, result)
+    }
+}</textarea>
+    </div>
+
+    <!-- 7 -->
+    <div class="item">
+      <span class="label">7. File Reader (GoPrac4A)</span>
+      <button onclick="copyCode('code7')">Copy</button>
+      <textarea id="code7">package main
+import (
+"bufio"
+"fmt"
+"os"
+)
+func main() {
+fmt.Print("Enter the path to the text file: ")
+var filePath string
+fmt.Scanln(&filePath)
+file, err := os.Open(filePath)
+if err != nil {
+if os.IsNotExist(err) {
+fmt.Printf("Error: File not found at '%s'\n", filePath)
+} else {
+fmt.Printf("Error opening file: %v\n", err)
+}
+return
+}
+defer file.Close()
+scanner := bufio.NewScanner(file)
+fmt.Println("\n File Content")
+for scanner.Scan() {
+fmt.Println(scanner.Text())
+}
+if err := scanner.Err(); err != nil {
+fmt.Printf("Error reading file: %v\n", err)
+}
+fmt.Println("*************")
+}</textarea>
+    </div>
+
+    <!-- 8 -->
+    <div class="item">
+      <span class="label">8. Goroutines Greeting (GoPrac5A)</span>
+      <button onclick="copyCode('code8')">Copy</button>
+      <textarea id="code8">package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+)
+
+func greet(name string, wg *sync.WaitGroup) {
+	defer wg.Done()
+
+	fmt.Printf("Hello, %s!(Greeting from goroutine)\n", name)
+	time.Sleep(time.Millisecond * 100)
+}
+
+func main() {
+	fmt.Println("String concurrent greeting program...")
+	names := []string{"Alice", "bob", "charli", "David", "Eve"}
+	var wg sync.WaitGroup
+	for _, name := range names {
+		wg.Add(1)
+		go greet(name, &wg)
+	}
+	wg.Wait()
+
+	fmt.Print("All greeting completed.Program exiting.")
+}</textarea>
+    </div>
+
+    <!-- 9 -->
+    <div class="item">
+      <span class="label">9. File Processor (GoPrac5B)</span>
+      <button onclick="copyCode('code9')">Copy</button>
+      <textarea id="code9">package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+	"sync"
+)
+
+type FileResult struct {
+	Name         string
+	Words, Lines int
+	Err          error
+}
+
+func processFile(path string, ch chan<- FileResult, wg *sync.WaitGroup) {
+	defer wg.Done()
+	f, err := os.Open(path)
+	if err != nil {
+		ch <- FileResult{Name: path, Err: err}
+		return
+	}
+	defer f.Close()
+
+	scanner := bufio.NewScanner(f)
+	var words, lines int
+	for scanner.Scan() {
+		lines++
+		words += len(strings.Fields(scanner.Text()))
+	}
+
+	ch <- FileResult{Name: path, Words: words, Lines: lines, Err: scanner.Err()}
+}
+
+func main() {
+	files := map[string]string{
+		"sample1.txt":          "This is the first sample file.\nIt has two lines for testing.\nThird line for testing.",
+		"sample2.txt":          "Go concurrency is powerful!\nChannels and goroutines make it easy.",
+		"nonexistent_file.txt": "",
+	}
+
+	var wg sync.WaitGroup
+	results := make(chan FileResult, len(files))
+
+	for name, content := range files {
+		if name != "nonexistent_file.txt" {
+			if err := os.WriteFile(name, []byte(content), 0644); err != nil {
+				fmt.Printf("Failed to create %s: %v\n", name, err)
+				return
+			}
+		}
+		wg.Add(1)
+		go processFile(name, results, &wg)
+	}
+
+	go func() {
+		wg.Wait()
+		close(results)
+	}()
+
+	for r := range results {
+		if r.Err != nil {
+			fmt.Printf("File: %s, Error: %v\n", r.Name, r.Err)
+		} else {
+			fmt.Printf("File: %s, Words: %d, Lines: %d\n", r.Name, r.Words, r.Lines)
+		}
+	}
+
+	for name := range files {
+		if name != "nonexistent_file.txt" {
+			os.Remove(name)
+		}
+	}
+}</textarea>
+    </div>
+
+  </div>
+
+  <script>
+    function copyCode(id) {
+      const textarea = document.getElementById(id);
+      textarea.style.display = "block";   // temporarily show
+      textarea.select();
+      document.execCommand("copy");
+      textarea.style.display = "none";    // hide again
+      alert("Code copied!");
+    }
+  </script>
+</body>
+</html>
